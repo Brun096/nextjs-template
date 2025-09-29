@@ -9,7 +9,9 @@
     "lint": "eslint",
     "i18n:validate": "node scripts/i18n-management.js validate",
     "i18n:missing": "node scripts/i18n-management.js missing",
-    "i18n:generate": "node scripts/i18n-management.js generate"
+    "i18n:generate": "node scripts/i18n-management.js generate",
+    "i18n:generate-all": "node scripts/i18n-management.js generate-all",
+    "init-project": "node scripts/init-project.js"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.13",

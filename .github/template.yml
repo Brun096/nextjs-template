@@ -1,0 +1,49 @@
+name: 🌐 Next.js Template with next-intl
+description: A complete Next.js template with internationalization using next-intl, automated translation management, and best practices for scalable projects.
+
+# Template metadata
+template:
+  name: nextjs-intl-template
+  description: Production-ready Next.js template with complete i18n setup
+
+# Labels for the repository
+topics:
+  - nextjs
+  - react
+  - internationalization
+  - i18n
+  - next-intl
+  - typescript
+  - tailwindcss
+  - template
+  - starter
+  - boilerplate
+
+# Default branch
+default_branch: main
+
+# Repository settings
+has_issues: true
+has_projects: true
+has_wiki: false
+has_downloads: true
+
+# Enable security features
+security:
+  dependency_review: true
+  secret_scanning: true
+
+# Branch protection (template for when users fork)
+branch_protection:
+  main:
+    required_status_checks:
+      strict: true
+      contexts:
+        - build
+        - lint
+        - i18n-validation
+    enforce_admins: false
+    required_pull_request_reviews:
+      required_approving_review_count: 1
+      dismiss_stale_reviews: true
+    restrictions: null

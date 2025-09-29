@@ -1,0 +1,87 @@
+{
+  "folders": [
+    {
+      "name": "📁 Root",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.associations": {
+      "*.json": "jsonc"
+    },
+    "json.schemas": [
+      {
+        "fileMatch": ["src/messages/**/*.json"],
+        "schema": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z0-9_]+$": {
+              "oneOf": [{ "type": "string" }, { "$ref": "#" }]
+            }
+          }
+        }
+      }
+    ],
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.git": true,
+      ".next": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "bradlc.vscode-tailwindcss",
+      "esbenp.prettier-vscode",
+      "ms-vscode.vscode-typescript-next",
+      "formulahendry.auto-rename-tag",
+      "christian-kohler.path-intellisense"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🌐 Validate Translations",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "i18n:validate"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "shared"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🏗️ Generate All Translation Templates",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "i18n:generate-all"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "shared"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🚀 Dev Server",
+        "type": "shell",
+        "command": "npm",
+        "args": ["run", "dev"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "shared"
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

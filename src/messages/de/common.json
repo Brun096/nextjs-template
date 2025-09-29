@@ -1,0 +1,13 @@
+{
+  "buttons": {
+    "submit": "[TODO: Translate] Submit",
+    "cancel": "[TODO: Translate] Cancel",
+    "save": "[TODO: Translate] Save",
+    "delete": "[TODO: Translate] Delete"
+  },
+  "messages": {
+    "success": "[TODO: Translate] Operation completed successfully",
+    "error": "[TODO: Translate] An error occurred",
+    "loading": "[TODO: Translate] Loading..."
+  }
+}

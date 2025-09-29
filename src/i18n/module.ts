@@ -1,1 +1,1 @@
-export const modules = ['home'];
+export const modules = ['home', 'common', 'navigation'];

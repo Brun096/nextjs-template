@@ -1,0 +1,73 @@
+name: 🌐 I18n Validation
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'src/messages/**'
+      - 'src/i18n/**'
+      - 'scripts/i18n-management.js'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/messages/**'
+      - 'src/i18n/**'
+      - 'scripts/i18n-management.js'
+
+jobs:
+  validate-translations:
+    runs-on: ubuntu-latest
+    name: Validate Translation Files
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: 🔧 Install dependencies
+        run: npm ci
+
+      - name: 🌐 Validate translations
+        run: npm run i18n:validate
+
+      - name: 📊 Generate translation report
+        if: always()
+        run: |
+          echo "## 🌐 Translation Validation Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Status: ${{ job.status == 'success' && '✅ All translations valid' || '❌ Translation issues found' }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Supported Languages:" >> $GITHUB_STEP_SUMMARY
+          node -e "const { locales } = require('./src/i18n/lang.ts'); console.log(locales.map(l => \`- \${l}\`).join('\n'))" >> $GITHUB_STEP_SUMMARY || echo "- en, it, es, de" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Translation Modules:" >> $GITHUB_STEP_SUMMARY
+          node -e "const { modules } = require('./src/i18n/module.ts'); console.log(modules.map(m => \`- \${m}\`).join('\n'))" >> $GITHUB_STEP_SUMMARY || echo "- home, common, navigation" >> $GITHUB_STEP_SUMMARY
+
+  build-test:
+    runs-on: ubuntu-latest
+    name: Build and Test
+    needs: validate-translations
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: 🔧 Install dependencies
+        run: npm ci
+
+      - name: 🏗️ Build project
+        run: npm run build
+
+      - name: 🧹 Run linting
+        run: npm run lint
